@@ -60,7 +60,7 @@ data = dict(
         type='My_MltilabelData',
         data_prefix='/userHome/userhome4/kyoungmin/code/Xray/dataset/',
         ann_file=
-        '/userHome/userhome4/kyoungmin/code/Xray/dataset/train_val_list.txt',
+        '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/003/train_val_list.txt',
         classes=
         '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_classes.txt',
         pipeline=[
@@ -84,7 +84,7 @@ data = dict(
         type='My_MltilabelData',
         data_prefix='/userHome/userhome4/kyoungmin/code/Xray/dataset/',
         ann_file=
-        '/userHome/userhome4/kyoungmin/code/Xray/dataset/train_val_list.txt',
+        '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/003/train_val_list.txt',
         classes=
         '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_classes.txt',
         pipeline=[
@@ -106,7 +106,7 @@ data = dict(
         type='My_MltilabelData',
         data_prefix='/userHome/userhome4/kyoungmin/code/Xray/dataset/',
         ann_file=
-        '/userHome/userhome4/kyoungmin/code/Xray/dataset/test_list.txt',
+        '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/003/test_list.txt',
         classes=
         '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_classes.txt',
         pipeline=[
@@ -156,7 +156,7 @@ log_config = dict(interval=100, hooks=[dict(type='TextLoggerHook')])
 dist_params = dict(backend='nccl')
 log_level = 'INFO'
 load_from = None
-resume_from = None
+resume_from = '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/003/epoch_1.pth'
 workflow = [('train', 1)]
-work_dir = '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save'
-gpu_ids = [1]
+work_dir = '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/003'
+gpu_ids = [0]

@@ -60,7 +60,7 @@ data = dict(
         type='My_MltilabelData',
         data_prefix='/userHome/userhome4/kyoungmin/code/Xray/dataset/',
         ann_file=
-        '/userHome/userhome4/kyoungmin/code/Xray/dataset/train_val_list.txt',
+        '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/002/train_val_list.txt',
         classes=
         '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_classes.txt',
         pipeline=[
@@ -84,7 +84,7 @@ data = dict(
         type='My_MltilabelData',
         data_prefix='/userHome/userhome4/kyoungmin/code/Xray/dataset/',
         ann_file=
-        '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_val_labels.txt',
+        '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/002/train_val_list.txt',
         classes=
         '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_classes.txt',
         pipeline=[
@@ -106,7 +106,7 @@ data = dict(
         type='My_MltilabelData',
         data_prefix='/userHome/userhome4/kyoungmin/code/Xray/dataset/',
         ann_file=
-        '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_test_labels.txt',
+        '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/002/test_list.txt',
         classes=
         '/userHome/userhome4/kyoungmin/code/Xray/dataset/add72_chest14_classes.txt',
         pipeline=[
@@ -150,13 +150,13 @@ lr_config = dict(
     warmup_ratio=0.001,
     warmup_iters=6260,
     warmup_by_epoch=False)
-runner = dict(type='EpochBasedRunner', max_epochs=30)
+runner = dict(type='EpochBasedRunner', max_epochs=50)
 checkpoint_config = dict(interval=1)
 log_config = dict(interval=100, hooks=[dict(type='TextLoggerHook')])
 dist_params = dict(backend='nccl')
 log_level = 'INFO'
 load_from = None
-resume_from = None
+resume_from = '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/002/epoch_2.pth'
 workflow = [('train', 1)]
-work_dir = '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save'
+work_dir = '/userHome/userhome4/kyoungmin/code/Xray/CTransCNN/save/002'
 gpu_ids = [0]
